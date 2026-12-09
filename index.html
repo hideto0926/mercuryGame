@@ -2,18 +2,13 @@
 <html lang="ja" data-lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title data-ja="Mercury ― 傾けて運ぶ水銀迷路" data-en="Mercury ― Liquid Maze">Mercury ― 傾けて運ぶ水銀迷路</title>
 <meta name="description" content="盤ごと傾けて、液体の水銀をゴールへ運ぶパズル。16ステージ、20種類以上の仕掛け。／ A puzzle about tilting the board to pour liquid mercury into the goal.">
+<meta name="theme-color" content="#06090c">
 <meta property="og:title" content="Mercury ― 傾けて運ぶ水銀迷路">
 <meta property="og:description" content="盤ごと傾けて、液体の水銀をゴールへ運ぶパズル。16ステージ、20種類以上の仕掛け。">
 <meta property="og:type" content="website">
-<link rel="icon" href="assets/favicon.png">
-<link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/style.css">
 <!-- X / SNS のリンクカード -->
 <meta property="og:url" content="https://hideto0926.github.io/mercuryGame/">
 <meta property="og:image" content="https://hideto0926.github.io/mercuryGame/assets/og-card.png">
@@ -23,182 +18,238 @@
 <meta name="twitter:image" content="https://hideto0926.github.io/mercuryGame/assets/og-card.png">
 <meta name="twitter:title" content="Mercury">
 <meta name="twitter:description" content="盤ごと傾けて、液体の水銀をゴールの穴へ運ぶパズル。">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/lp.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
 </head>
 <body>
 
-<header class="site-head">
-  <div class="wrap head-row">
-    <a class="brand" href="index.html"><img src="assets/icon.png" alt=""> Mercury</a>
-    <nav class="head-nav">
-      <a href="#play" class="hide-xs"><span lang="ja">遊び方</span><span lang="en">How to play</span></a>
-      <a href="#stages" class="hide-xs"><span lang="ja">仕掛け</span><span lang="en">Stages</span></a>
-      <a href="privacy.html"><span lang="ja">プライバシー</span><span lang="en">Privacy</span></a>
-      <div class="langs">
-        <button type="button" data-lang="ja" aria-pressed="true">JA</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      </div>
-    </nav>
-  </div>
+<header class="head">
+  <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="30" height="30"><span>Mercury</span></a>
+  <nav>
+    <a href="#try" class="hide-xs"><span lang="ja">さわる</span><span lang="en">Try it</span></a>
+    <a href="#stages" class="hide-xs"><span lang="ja">仕掛け</span><span lang="en">Stages</span></a>
+    <a href="privacy.html"><span lang="ja">プライバシー</span><span lang="en">Privacy</span></a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="ja" aria-pressed="true">JA</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </nav>
 </header>
 
-<main>
+<main id="top">
 
-<!-- ── ヒーロー ───────────────────────── -->
+<!-- ========== ヒーロー：Three.js の水銀 ========== -->
 <section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="eyebrow">iPhone / iPad &nbsp;·&nbsp; <span lang="ja">パズル</span><span lang="en">Puzzle</span></p>
-      <h1><span lang="ja">銀色の水たまりを、<br>こぼさずに運ぶ。</span><span lang="en">A pool of liquid silver.<br>Don't spill it.</span></h1>
-      <p class="tag"><span lang="ja">盤ごと傾けて、液体の水銀をゴールの穴へ導くパズル。</span><span lang="en">Tilt the whole board to guide liquid mercury into the goal.</span></p>
-      <p class="sub"><span lang="ja">水銀はひと粒ずつが本物の流体としてふるまいます。急げば散らばり、ためらえば時間が足りない。「どれだけ通せたか」がそのまま成績になります。</span><span lang="en">Every drop is simulated fluid. Rush and it scatters, hesitate and the clock runs out. Your score is simply how much of it you got through.</span></p>
-
-      <div class="cta-row">
-        <a class="badge" href="#" aria-disabled="true">
-          <span>
-            <span class="small"><span lang="ja">近日公開</span><span lang="en">Coming soon</span></span>
-            <span class="big"><span lang="ja">App Store</span><span lang="en">on the App Store</span></span>
-          </span>
-        </a>
-        <span class="cta-note"><span lang="ja">iOS 15.0 以降 ／ 無料 ／ 広告・課金なし</span><span lang="en">Requires iOS 15.0 · Free · No ads, no IAP</span></span>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><div class="n">16</div><div class="k"><span lang="ja">ステージ</span><span lang="en">Stages</span></div></div>
-        <div class="stat"><div class="n">20+</div><div class="k"><span lang="ja">仕掛け</span><span lang="en">Mechanisms</span></div></div>
-        <div class="stat"><div class="n">★★★</div><div class="k"><span lang="ja">面ごとの評価</span><span lang="en">Per stage</span></div></div>
-        <div class="stat"><div class="n">0</div><div class="k"><span lang="ja">広告・課金</span><span lang="en">Ads &amp; IAP</span></div></div>
-      </div>
+  <canvas id="hero-gl" aria-hidden="true"></canvas>
+  <div class="hero-fallback" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="eyebrow">iPhone / iPad · <span lang="ja">傾けて運ぶ水銀迷路</span><span lang="en">Liquid maze</span></p>
+    <h1>
+      <span lang="ja"><span class="chrome">銀色の水たまり</span>を、<br>こぼさずに運べ。</span>
+      <span lang="en">A pool of <span class="chrome">liquid silver.</span><br>Don't spill it.</span>
+    </h1>
+    <p class="lead">
+      <span lang="ja">盤ごと傾けて、本物の流体としてふるまう水銀をゴールの穴へ。急げば散らばり、ためらえば時間切れ。</span>
+      <span lang="en">Tilt the whole board and pour real simulated fluid into the goal. Rush and it scatters, hesitate and the clock runs out.</span>
+    </p>
+    <div class="cta">
+      <a class="store" href="https://apps.apple.com/jp/app/mercury-%E5%82%BE%E3%81%91%E3%81%A6%E9%81%8B%E3%81%B6%E6%B0%B4%E9%8A%80%E8%BF%B7%E8%B7%AF/id6800380855">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.5 1-1.4 1.3-2.8 1.4-2.9-.1 0-2.6-1-2.6-4zM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+        <span><small><span lang="ja">ダウンロード</span><span lang="en">Download on the</span></small><b>App Store</b></span>
+      </a>
+      <a class="ghost" href="#try"><span lang="ja">ブラウザで遊んでみる</span><span lang="en">Play it in your browser</span> ↓</a>
     </div>
-
-    <div class="hero-art">
-      <span class="bead" aria-hidden="true"></span>
-      <span class="bead b2" aria-hidden="true"></span>
-      <div class="phone"><img src="assets/shots/stage-16.png" width="760" height="1652" alt="ゲーム画面 ― 色の関門を抜ける"></div>
-    </div>
+    <p class="note"><span lang="ja">無料 ／ iOS 15.0 以降</span><span lang="en">Free · iOS 15.0 or later</span></p>
   </div>
+  <p class="hint"><span lang="ja">水銀をクリック・タップすると、はじけます</span><span lang="en">Click or tap the mercury to splash it</span></p>
 </section>
 
-<!-- ── 遊び方 ─────────────────────────── -->
-<section id="play">
-  <div class="wrap">
-    <p class="eyebrow"><span lang="ja">操作</span><span lang="en">Controls</span></p>
-    <h2><span lang="ja">指は3つの使い方しかしません。</span><span lang="en">Three things your fingers do.</span></h2>
-    <p class="lede"><span lang="ja">ボタンもメニューも要りません。盤を傾け、先を覗き、寄りと引きを変える。それだけです。</span><span lang="en">No buttons, no menus. Tilt the board, look ahead, change how close you are. That is all.</span></p>
-
-    <div class="steps">
-      <div class="step">
-        <h3><span lang="ja">1本指でドラッグ</span><span lang="en">Drag with one finger</span></h3>
-        <p><span lang="ja">盤が傾き、水銀が流れます。傾けた向きと角度がそのまま重力になります。</span><span lang="en">The board tilts and the mercury runs. The direction and angle you drag become gravity.</span></p>
-      </div>
-      <div class="step">
-        <h3><span lang="ja">タップ</span><span lang="en">Tap</span></h3>
-        <p><span lang="ja">その場所を1.5秒だけ覗きます。壁の向こうや、これから通る道を先に確かめられます。</span><span lang="en">Peek at that spot for 1.5 seconds — check what is beyond a wall before you commit.</span></p>
-      </div>
-      <div class="step">
-        <h3><span lang="ja">2本指でつまむ</span><span lang="en">Pinch</span></h3>
-        <p><span lang="ja">縮尺が変わります。細い通路は寄って、長い面は引いて。</span><span lang="en">Zoom in and out. Close for narrow corridors, back for the long stages.</span></p>
-      </div>
-    </div>
-  </div>
+<!-- ========== 数字 ========== -->
+<section class="stats" aria-label="Numbers">
+  <div><b data-count="16">16</b><span lang="ja">ステージ</span><span lang="en">stages</span></div>
+  <div><b>20+</b><span lang="ja">仕掛け</span><span lang="en">mechanisms</span></div>
+  <div><b>★★★</b><span lang="ja">面ごとの評価</span><span lang="en">per stage</span></div>
+  <div><b data-count="1">1</b><span lang="ja">本指で遊べる</span><span lang="en">finger is enough</span></div>
 </section>
 
-<!-- ── 成績 ───────────────────────────── -->
-<section style="background:var(--bg-2);border-block:1px solid var(--line-soft)">
-  <div class="wrap">
-    <p class="eyebrow"><span lang="ja">成績</span><span lang="en">Scoring</span></p>
-    <h2><span lang="ja">通した量が、そのまま点になる。</span><span lang="en">What you deliver is the score.</span></h2>
-    <p class="lede"><span lang="ja">クリアは「ゴールへ通した水銀の割合」で決まります。基準を超えたあとの数秒でさらに送り込めれば★が増えます。床の穴へ落とした水銀は戻りません。</span><span lang="en">You clear a stage by getting enough mercury through the goal. Keep pouring in the seconds after you pass the mark and you earn more stars. Mercury lost down a hole is gone for good.</span></p>
-
-    <div class="gauge-card">
-      <div class="gauge"><span class="fill"></span></div>
-      <div class="ticks">
-        <div class="tick" style="left:45%"><i></i><b>45%</b><span><span lang="ja">最低基準 ★</span><span lang="en">Clear ★</span></span></div>
-        <div class="tick" style="left:53%"><i></i><b>+8%</b><span><span lang="ja">★★</span><span lang="en">★★</span></span></div>
-        <div class="tick" style="left:63%"><i></i><b>+18%</b><span><span lang="ja">★★★</span><span lang="en">★★★</span></span></div>
-      </div>
-      <p class="gauge-note"><span lang="ja">例：基準が45%の面なら、63%まで通せば★★★。こぼしすぎて基準に届かなくなった時点で、そこで終わりです。</span><span lang="en">Example: on a stage with a 45% bar, 63% earns three stars. Spill enough that the bar is out of reach and the run ends there.</span></p>
-    </div>
+<!-- ========== 体験版 ========== -->
+<section class="try" id="try">
+  <div class="sec-head">
+    <p class="kicker">Try it</p>
+    <h2><span lang="ja">さわってみてください。</span><span lang="en">Go on, tilt it.</span></h2>
+    <p><span lang="ja">盤をドラッグすると傾きます（キーボードなら矢印キー）。銀を右下のゴールへ。赤い穴に落とすと戻りません。</span><span lang="en">Drag the board to tilt it (or use the arrow keys). Get the silver into the goal at the bottom right. Whatever falls into the red hole is gone.</span></p>
   </div>
-</section>
 
-<!-- ── 仕掛け ─────────────────────────── -->
-<section id="stages">
-  <div class="wrap">
-    <p class="eyebrow"><span lang="ja">16ステージ</span><span lang="en">16 stages</span></p>
-    <h2><span lang="ja">盤の上のものは、だいたい水銀の邪魔をします。</span><span lang="en">Most things on the board are in your way.</span></h2>
-    <p class="lede"><span lang="ja">ステージが進むごとに仕掛けがひとつずつ増えます。同じ解き方は二度使えません。</span><span lang="en">Each stage adds one more mechanism. The same solution never works twice.</span></p>
-
-    <div class="grid">
-      <div class="card">
-        <h3><span lang="ja">床</span><span lang="en">Floors</span></h3>
-        <ul>
-          <li><span lang="ja">摩擦のない氷 ― 止まれません</span><span lang="en">Frictionless ice — you cannot stop</span></li>
-          <li><span lang="ja">乗っていると崩れる床</span><span lang="en">Floors that crumble under weight</span></li>
-          <li><span lang="ja">開いたり閉じたりする床</span><span lang="en">Floors that open and close</span></li>
-          <li><span lang="ja">ベルトコンベア・加速床・粘着床</span><span lang="en">Conveyors, boost pads, sticky floors</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3><span lang="ja">風</span><span lang="en">Wind</span></h3>
-        <ul>
-          <li><span lang="ja">横へ吹き流す扇風機</span><span lang="en">Fans that push you sideways</span></li>
-          <li><span lang="ja">巻き込む渦</span><span lang="en">Whirlpools that pull you in</span></li>
-          <li><span lang="ja">壁を越えさせる吹き上げ</span><span lang="en">Updrafts that lift mercury over walls</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3><span lang="ja">移動</span><span lang="en">Passage</span></h3>
-        <ul>
-          <li><span lang="ja">一方通行のワープ ― 踏むと戻される罠</span><span lang="en">One-way warps — a trap that sends you back</span></li>
-          <li><span lang="ja">双方向のトンネル</span><span lang="en">Two-way tunnels</span></li>
-          <li><span lang="ja">鍵床と、開いたら閉じない扉</span><span lang="en">Key pads and doors that never shut again</span></li>
-          <li><span lang="ja">回る壁と床、バンパー</span><span lang="en">Rotating walls and floors, bumpers</span></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="dots" aria-hidden="true">
-          <i style="background:var(--gate-red)"></i><i style="background:var(--gate-blue)"></i><i style="background:var(--gate-yellow)"></i><i style="background:var(--gate-purple)"></i><i style="background:var(--gate-green)"></i>
+  <div class="toy">
+    <div class="toy-stage">
+      <div id="toy-board" class="toy-board" tabindex="0" aria-label="Mercury mini board">
+        <div class="toy-tilt">
+          <canvas></canvas>
+          <div id="toy-msg" class="toy-msg"><span class="finger" aria-hidden="true"></span><span lang="ja">ドラッグで傾ける</span><span lang="en">Drag to tilt</span></div>
+          <div class="toy-done"><b><span lang="ja">完了</span><span lang="en">Done</span></b><span lang="ja">本編は、ここからが本番です。</span><span lang="en">The real game starts where this ends.</span></div>
         </div>
-        <h3><span lang="ja">色</span><span lang="en">Color</span></h3>
-        <p><span lang="ja">赤・青・黄の染料で水銀を染め、混ぜて紫や緑をつくります。関門は色がぴたりと合った水銀だけを通します。着色ライトは色を足すのではなく、塗り替えます。</span><span lang="en">Dye your mercury red, blue or yellow, then mix to make purple or green. A gate passes only mercury whose color matches exactly — and colored lights repaint the mercury rather than adding to it.</span></p>
       </div>
     </div>
-
-    <div class="shots">
-      <figure class="shot"><img src="assets/shots/menu.png" width="620" height="1348" alt="面えらび"><figcaption><span lang="ja">面えらび</span><span lang="en">Stage select</span></figcaption></figure>
-      <figure class="shot"><img src="assets/shots/stage-04.png" width="620" height="1348" alt="Level 04"><figcaption><span lang="ja">Stage 04 ― 落とさずに運ぶ</span><span lang="en">Stage 04 — mind the holes</span></figcaption></figure>
-      <figure class="shot"><img src="assets/shots/stage-15.png" width="620" height="1348" alt="Level 15"><figcaption><span lang="ja">Stage 15 ― 崩れる床</span><span lang="en">Stage 15 — crumbling floors</span></figcaption></figure>
-      <figure class="shot"><img src="assets/shots/stage-16-s.png" width="620" height="1348" alt="Level 16"><figcaption><span lang="ja">Stage 16 ― 色を混ぜて抜ける</span><span lang="en">Stage 16 — mix the colors</span></figcaption></figure>
-    </div>
+    <aside class="toy-side">
+      <div class="meter">
+        <div class="meter-top"><span lang="ja">通した量</span><span lang="en">Delivered</span><b><span id="toy-pct">0</span>%</b></div>
+        <div class="bar"><i id="toy-bar"></i><em style="left:45%"></em><em style="left:53%"></em><em style="left:63%"></em></div>
+        <div class="meter-row"><span id="toy-stars" class="stars">☆☆☆</span><span class="lost"><span lang="ja">落とした</span><span lang="en">Lost</span> <b id="toy-lost">0</b>%</span></div>
+      </div>
+      <div class="dyes">
+        <p><span lang="ja">染料で色を変える</span><span lang="en">Dye the mercury</span></p>
+        <div class="dye-row">
+          <button type="button" data-dye="1,1,1" aria-pressed="true" style="--c:#dfe6ea" title="Silver"></button>
+          <button type="button" data-dye="1.25,0.42,0.42" aria-pressed="false" style="--c:var(--red)" title="Red"></button>
+          <button type="button" data-dye="0.45,0.7,1.35" aria-pressed="false" style="--c:var(--blue)" title="Blue"></button>
+          <button type="button" data-dye="1.3,1.0,0.4" aria-pressed="false" style="--c:var(--yellow)" title="Yellow"></button>
+          <button type="button" data-dye="0.85,0.6,1.3" aria-pressed="false" style="--c:var(--purple)" title="Purple"></button>
+          <button type="button" data-dye="0.5,1.15,0.7" aria-pressed="false" style="--c:var(--green)" title="Green"></button>
+        </div>
+      </div>
+      <button type="button" id="toy-reset" class="reset"><span lang="ja">もう一度</span><span lang="en">Reset</span> ↺</button>
+      <p class="small"><span lang="ja">これは雰囲気をつかむための簡易版です。本編の水銀はもっと重く、もっと言うことを聞きません。</span><span lang="en">A small taste for the browser. In the app the mercury is heavier, and far less cooperative.</span></p>
+    </aside>
   </div>
 </section>
 
-<!-- ── ランキング・連絡先 ─────────────── -->
-<section id="support" style="background:var(--bg-2);border-top:1px solid var(--line-soft)">
-  <div class="wrap">
-    <p class="eyebrow">Game Center &nbsp;·&nbsp; <span lang="ja">サポート</span><span lang="en">Support</span></p>
-    <h2><span lang="ja">★の合計で競えます。</span><span lang="en">Ranked on total stars.</span></h2>
-    <p class="lede"><span lang="ja">集めた★の合計が Game Center のランキングに登録されます。サインインしなくてもゲームは通常どおり遊べます。ネットワーク接続は要りません。</span><span lang="en">Your total stars go to the Game Center leaderboard. The game plays normally without signing in, and needs no network connection.</span></p>
+<!-- ========== 操作 ========== -->
+<section class="controls" id="play">
+  <div class="sec-head">
+    <p class="kicker">Controls</p>
+    <h2><span lang="ja">指は3つの使い方しかしません。</span><span lang="en">Three things your fingers do.</span></h2>
+  </div>
+  <div class="cards">
+    <article class="card reveal">
+      <div class="ges ges-drag" aria-hidden="true"><i></i></div>
+      <h3><span lang="ja">1本指でドラッグ</span><span lang="en">Drag</span></h3>
+      <p><span lang="ja">盤が傾き、水銀が流れます。傾けた向きと角度がそのまま重力になります。</span><span lang="en">The board tilts and the mercury runs. Direction and angle become gravity.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ges ges-tap" aria-hidden="true"><i></i></div>
+      <h3><span lang="ja">タップ</span><span lang="en">Tap</span></h3>
+      <p><span lang="ja">その場所を1.5秒だけ覗けます。壁の向こうを先に確かめて。</span><span lang="en">Peek at that spot for 1.5 seconds — see past a wall before you commit.</span></p>
+    </article>
+    <article class="card reveal">
+      <div class="ges ges-pinch" aria-hidden="true"><i></i><i></i></div>
+      <h3><span lang="ja">2本指でつまむ</span><span lang="en">Pinch</span></h3>
+      <p><span lang="ja">寄ったり引いたり。細い通路は寄って、長い面は引いて。</span><span lang="en">Zoom in for narrow corridors, out for the long stages.</span></p>
+    </article>
+  </div>
+</section>
 
-    <div class="contact">
-      <p><span lang="ja">不具合の報告・ご意見・お問い合わせはこちらへ。日本語と英語どちらでも構いません。</span><span lang="en">Bug reports, feedback and questions are welcome, in English or Japanese.</span></p>
-      <a class="mail" href="mailto:akky0926@gmail.com">akky0926@gmail.com</a>
+<!-- ========== 成績 ========== -->
+<section class="score">
+  <div class="score-in reveal">
+    <div>
+      <p class="kicker">Scoring</p>
+      <h2><span lang="ja">通した量が、<br>そのまま点になる。</span><span lang="en">What you deliver<br>is the score.</span></h2>
+      <p><span lang="ja">基準を超えたあとの数秒でさらに送り込めれば★が増えます。床の穴へ落とした水銀は戻りません。</span><span lang="en">Pass the bar, then keep pouring in the seconds after to earn more stars. Mercury lost down a hole is gone for good.</span></p>
     </div>
+    <ol class="tiers">
+      <li><b>45%</b><span>★</span><small><span lang="ja">最低基準（例）</span><span lang="en">the bar (example)</span></small></li>
+      <li><b>+8%</b><span>★★</span><small><span lang="ja">もう少し</span><span lang="en">a little more</span></small></li>
+      <li><b>+18%</b><span>★★★</span><small><span lang="ja">ほぼ全部</span><span lang="en">nearly all of it</span></small></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== 仕掛け ========== -->
+<section class="stages" id="stages">
+  <div class="sec-head">
+    <p class="kicker">16 stages</p>
+    <h2><span lang="ja">盤の上のものは、<br>だいたい邪魔をします。</span><span lang="en">Most things on the board<br>are in your way.</span></h2>
+    <p><span lang="ja">ステージごとに仕掛けがひとつ増えます。同じ解き方は二度使えません。</span><span lang="en">Each stage adds one more mechanism. The same solution never works twice.</span></p>
+  </div>
+  <div class="mech">
+    <article class="reveal"><div class="m-ico m-ice" aria-hidden="true"></div><h3><span lang="ja">床</span><span lang="en">Floors</span></h3>
+      <ul>
+        <li><span lang="ja">摩擦のない氷 ― 止まれない</span><span lang="en">Frictionless ice — no stopping</span></li>
+        <li><span lang="ja">乗っていると崩れる床</span><span lang="en">Floors that crumble under weight</span></li>
+        <li><span lang="ja">開いたり閉じたりする床</span><span lang="en">Floors that open and close</span></li>
+        <li><span lang="ja">コンベア・加速床・粘着床</span><span lang="en">Conveyors, boost pads, sticky floors</span></li>
+      </ul></article>
+    <article class="reveal"><div class="m-ico m-wind" aria-hidden="true"><i></i><i></i><i></i></div><h3><span lang="ja">風</span><span lang="en">Wind</span></h3>
+      <ul>
+        <li><span lang="ja">横へ吹き流す扇風機</span><span lang="en">Fans that push you sideways</span></li>
+        <li><span lang="ja">巻き込む渦</span><span lang="en">Whirlpools that pull you in</span></li>
+        <li><span lang="ja">壁を越えさせる吹き上げ</span><span lang="en">Updrafts that lift you over walls</span></li>
+      </ul></article>
+    <article class="reveal"><div class="m-ico m-warp" aria-hidden="true"></div><h3><span lang="ja">移動</span><span lang="en">Passage</span></h3>
+      <ul>
+        <li><span lang="ja">一方通行のワープ ― 戻される罠も</span><span lang="en">One-way warps — and traps that send you back</span></li>
+        <li><span lang="ja">双方向のトンネル</span><span lang="en">Two-way tunnels</span></li>
+        <li><span lang="ja">鍵床と、開いたら閉じない扉</span><span lang="en">Key pads and doors that never shut again</span></li>
+        <li><span lang="ja">回る壁と床、バンパー</span><span lang="en">Rotating walls and floors, bumpers</span></li>
+      </ul></article>
+    <article class="reveal color-card"><div class="m-ico m-color" aria-hidden="true"><i></i><i></i><i></i></div><h3><span lang="ja">色</span><span lang="en">Color</span></h3>
+      <p><span lang="ja">赤・青・黄の染料で染め、混ぜて紫や緑に。関門は色がぴたりと合った水銀だけを通します。着色ライトは色を足すのではなく、塗り替えます。</span><span lang="en">Dye it red, blue or yellow and mix for purple or green. Gates pass only an exact match — and colored lights repaint rather than add.</span></p>
+      <div class="mix"><i style="--c:var(--red)"></i>+<i style="--c:var(--blue)"></i>=<i style="--c:var(--purple)"></i><span class="sp"></span><i style="--c:var(--blue)"></i>+<i style="--c:var(--yellow)"></i>=<i style="--c:var(--green)"></i></div>
+    </article>
+  </div>
+</section>
+
+<!-- ========== スクリーンショット ========== -->
+<section class="shots-sec">
+  <div class="sec-head">
+    <p class="kicker">Screens</p>
+    <h2><span lang="ja">本編の盤。</span><span lang="en">The real boards.</span></h2>
+  </div>
+  <div class="shots">
+    <figure class="phone reveal"><img src="assets/shots/menu.png" alt="" loading="lazy"><figcaption><span lang="ja">面えらび</span><span lang="en">Stage select</span></figcaption></figure>
+    <figure class="phone reveal"><img src="assets/shots/stage-04.png" alt="" loading="lazy"><figcaption><span lang="ja">04 落とさずに運ぶ</span><span lang="en">04 Mind the holes</span></figcaption></figure>
+    <figure class="phone reveal"><img src="assets/shots/stage-15.png" alt="" loading="lazy"><figcaption><span lang="ja">15 崩れる床</span><span lang="en">15 Crumbling floors</span></figcaption></figure>
+    <figure class="phone reveal"><img src="assets/shots/stage-16-s.png" alt="" loading="lazy"><figcaption><span lang="ja">16 色を混ぜて抜ける</span><span lang="en">16 Mix the colors</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- ========== 最後の CTA ・サポート ========== -->
+<section class="final" id="support">
+  <div class="drop" aria-hidden="true"></div>
+  <h2><span lang="ja">あとは、<br>あなたの手首しだい。</span><span lang="en">The rest is up to<br>your wrist.</span></h2>
+  <a class="store" href="https://apps.apple.com/jp/app/mercury-%E5%82%BE%E3%81%91%E3%81%A6%E9%81%8B%E3%81%B6%E6%B0%B4%E9%8A%80%E8%BF%B7%E8%B7%AF/id6800380855">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.5 1-1.4 1.3-2.8 1.4-2.9-.1 0-2.6-1-2.6-4zM13.9 5c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>
+    <span><small><span lang="ja">ダウンロード</span><span lang="en">Download on the</span></small><b>App Store</b></span>
+  </a>
+  <div class="support">
+    <h3>Game Center · <span lang="ja">サポート</span><span lang="en">Support</span></h3>
+    <p><span lang="ja">集めた★の合計が Game Center のランキングに登録されます。サインインしなくても、ネットにつながっていなくても遊べます。不具合の報告・ご意見は日本語・英語どちらでもこちらへ。</span><span lang="en">Your total stars go to the Game Center leaderboard. The game plays fine without signing in or a network connection. Bug reports and feedback are welcome in English or Japanese.</span></p>
+    <a class="mail" href="mailto:hideto0926@gmail.com">hideto0926@gmail.com</a>
   </div>
 </section>
 
 </main>
 
-<footer class="site-foot">
-  <div class="wrap foot-row">
-    <span>© 2026 Mercury</span>
-    <nav>
-      <a href="privacy.html"><span lang="ja">プライバシーポリシー</span><span lang="en">Privacy Policy</span></a>
-      <a href="#support"><span lang="ja">サポート</span><span lang="en">Support</span></a>
-    </nav>
-  </div>
+<footer class="foot">
+  <span>© 2026 Mercury</span>
+  <a href="privacy.html"><span lang="ja">プライバシーポリシー</span><span lang="en">Privacy Policy</span></a>
+  <a href="#support"><span lang="ja">サポート</span><span lang="en">Support</span></a>
+  <a href="https://hideto0926.github.io"><span lang="ja">ほかのアプリ</span><span lang="en">More apps</span></a>
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/toy.js"></script>
+<script type="module" src="assets/hero.js"></script>
+<script>
+// スクロールで現れる
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(function (e, i) { e.style.transitionDelay = (i % 4) * 80 + 'ms'; io.observe(e); });
+})();
+</script>
 </body>
 </html>

@@ -70,3 +70,11 @@ gh api -X POST repos/:owner/mercury-site/pages -f source[branch]=main -f source[
 - **連絡先メール** … 2ページとも `akky0926@gmail.com`。公開されるので、
   問い合わせ用に別のアドレスを使うならここを直す。
 - **発効日** … `privacy.html` 冒頭の「2026年9月12日」。公開日に合わせる。
+
+## 2026-12-09 刷新（index.html）
+
+- `assets/lp.css` … トップページ専用の CSS（privacy.html は従来どおり `style.css`）
+- `assets/hero.js` … ヒーローの水銀。Three.js（CDN・importmap、r170）の MarchingCubes。クリックではじけて戻る
+- `assets/toy.js` … ブラウザ体験版。粒子流体（double density relaxation）で、盤をドラッグ／矢印キーで傾ける。盤は `LEVEL` で変更できる
+- 旧ページは `../design/web-v1-index.html` に退避
+- App Store のリンクは公開済みの URL、連絡先は hideto0926@gmail.com に変更済み
